@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { content } from "@/lib/content";
 import Logo from "./Logo";
@@ -52,9 +53,9 @@ export default function Nav() {
         }`}
       >
         <nav className="max-w-[1400px] mx-auto px-5 md:px-8 h-[72px] md:h-[84px] flex items-center justify-between">
-          <a href="/" className="text-[1.65rem] md:text-[1.85rem] text-ink hover:text-accent transition-colors">
+          <Link href="/" className="text-[1.65rem] md:text-[1.85rem] text-ink hover:text-accent transition-colors">
             <Logo />
-          </a>
+          </Link>
 
           <ul className="hidden lg:flex items-center gap-8">
             {content.nav.links.map((l) => (
