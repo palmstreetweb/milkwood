@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-display: var(--font-display), serif;
+
+  --color-bg: var(--bg);
+  --color-bg-section: var(--bg-section);
+  --color-bg-warm: var(--bg-warm);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-on-accent: var(--on-accent);
+
+  --radius-blob: 60% 40% 70% 30% / 50% 60% 40% 50%;
+}
+
+:root {
+  /* MILKWOOD — milk, terracotta, warm wood */
+  --bg: #FFF6EC;          /* warm cream */
+  --bg-section: #F6E8D9;  /* soft blush */
+  --bg-warm: #EBC8B0;     /* warm tone */
+  --accent: #D97D6A;      /* terracotta */
+  --accent-soft: #E9A693;
+  --ink: #3A2924;         /* dark cocoa */
+  --ink-muted: #7A6056;
+  --ink-faint: #B89E92;
+  --on-accent: #FFF6EC;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-feature-settings: "kern";
+  letter-spacing: -0.012em;
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Squishy blob shapes */
+.blob {
+  border-radius: 50% 50% 50% 50% / 60% 40% 60% 40%;
+}
+.blob-b {
+  border-radius: 70% 30% 50% 50% / 50% 70% 30% 50%;
+}
+.blob-c {
+  border-radius: 40% 60% 30% 70% / 60% 30% 70% 40%;
+}
+
+@keyframes milkwood-breathe {
+  0%, 100% {
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    border-radius: 40% 60% 30% 70% / 60% 30% 70% 40%;
+    transform: scale(1.04) rotate(2deg);
+  }
+}
+
+.blob-breathe {
+  animation: milkwood-breathe 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
