@@ -52,13 +52,13 @@ export default function Doulas() {
                 href={`/doulas/${doula.slug}`}
                 className="block focus-visible:outline-2 focus-visible:outline-accent rounded-[28px]"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden blob morphable">
+                <div className="relative aspect-[4/5] w-full overflow-hidden blob transition-transform duration-700 ease-out group-hover:scale-[1.025]">
                   <Image
                     src={doula.image.src}
                     alt={doula.image.alt}
                     fill
                     sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-cover"
                   />
                   <div className="absolute top-3 right-3 bg-bg/85 backdrop-blur-sm rounded-full px-3 py-1 label text-ink">
                     {doula.location}
