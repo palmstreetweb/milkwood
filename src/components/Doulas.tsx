@@ -52,7 +52,7 @@ export default function Doulas() {
                 href={`/doulas/${doula.slug}`}
                 className="block focus-visible:outline-2 focus-visible:outline-accent rounded-[28px]"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden blob transition-[border-radius] duration-700 group-hover:rounded-[28px]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden blob morphable">
                   <Image
                     src={doula.image.src}
                     alt={doula.image.alt}
